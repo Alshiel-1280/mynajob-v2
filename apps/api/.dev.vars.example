@@ -1,0 +1,12 @@
+# Supabase（Dashboard → Project Settings → API）
+# Service Role はサーバー専用。クライアントに含めないこと。
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+
+# Turso（libsql）
+TURSO_URL=
+TURSO_AUTH_TOKEN=
+
+# 任意（Phase 2 以降のレート制限・キャッシュ用）
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=

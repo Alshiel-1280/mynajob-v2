@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, v2]
+  pull_request:
+    branches: [main, develop, v2]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install
+        run: npm ci
+      - name: API typecheck
+        run: npm run typecheck -w @mynajob/api
+      - name: Web build
+        run: npm run build -w @mynajob/web
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: anon-key-placeholder
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:8787

@@ -1,0 +1,27 @@
+{
+  "name": "mynajob",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @mynajob/api",
+    "dev:web": "npm run dev -w @mynajob/web",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "db:generate": "cd turso && drizzle-kit generate --config drizzle.config.ts",
+    "db:push": "cd turso && drizzle-kit push --config drizzle.config.ts"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.30.0",
+    "drizzle-orm": "^0.38.3",
+    "typescript": "^5.7.2"
+  }
+}
